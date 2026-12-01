@@ -107,3 +107,11 @@ def test_from_pretrained_takes_short_links(monkeypatch):
     FalconRuntime.from_pretrained("JusperLee/Falcon-Big", "cpu")
     FalconRuntime.from_pretrained()
     assert loaded == [("big", "cpu"), ("small", "auto")]
+
+
+def test_from_pretrained_takes_extra_weights(monkeypatch):
+    loaded = []
+    monkeypatch.setattr(FalconRuntime, "load",
+                        lambda self, device="auto": loaded.append((self.variant, self.checkpoint_spec, device)) or self)
+    FalconRuntime.from_pretrained("JusperLee/Falcon-VoxCeleb2", "cpu")
+    assert loaded == [("small", "hf://JusperLee/Falcon-VoxCeleb2/falcon-vox2.pt", "cpu")]

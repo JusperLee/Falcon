@@ -27,6 +27,11 @@ pretrain_zoo/
 *.pth.tar
 *.onnx
 
+# Local workspace
+/check-code/
+/.vscode/
+/Experiments/
+
 # Compressed files
 *.zip
 *.tar

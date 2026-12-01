@@ -34,6 +34,10 @@ VARIANTS = {
     "big": {"config": "FalconBig.yml", "weights": "falcon-big.pt", "repo": "JusperLee/Falcon-Big",
             "architecture": "SpeakerContrastiveV2"},
 }
+# Further weights with a variant's architecture: loadable with from_pretrained, not listed in the Studio UI.
+EXTRA_WEIGHTS = {
+    "JusperLee/Falcon-VoxCeleb2": {"variant": "small", "weights": "falcon-vox2.pt"},
+}
 MODEL_CLASSES = {"FalconSpeakerContrastive": FalconSpeakerContrastive, "SpeakerContrastiveV2": SpeakerContrastiveV2}
 # The Hub counts a model download when config.yaml is requested; requests for the .pt weights are not counted.
 HUB_COUNTED_FILE = "config.yaml"
@@ -229,10 +233,14 @@ class FalconRuntime:
 
     @classmethod
     def from_pretrained(cls, name: str = "JusperLee/Falcon", device: str = "auto") -> "FalconRuntime":
-        """Load by Hugging Face short link ("JusperLee/Falcon", "JusperLee/Falcon-Big") or "small"/"big".
+        """Load by Hugging Face short link ("JusperLee/Falcon", "JusperLee/Falcon-Big",
+        "JusperLee/Falcon-VoxCeleb2") or "small"/"big".
 
         device: "auto" (CUDA, then Metal, then CPU), "cuda", "mps" or "cpu".
         """
+        if name in EXTRA_WEIGHTS:
+            info = EXTRA_WEIGHTS[name]
+            return cls(info["variant"], f"hf://{name}/{info['weights']}").load(device)
         return cls(variant_for(name)).load(device)
 
     def status(self) -> dict:
