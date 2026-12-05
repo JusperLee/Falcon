@@ -124,6 +124,7 @@ pip install -r studio/requirements.txt
 | **Falcon**（论文模型） | [`JusperLee/Falcon`](https://huggingface.co/JusperLee/Falcon) | `falcon.pt` | `configs/Falcon.yml` | `FalconSpeakerContrastive` | 11.72 M | 论文结果，Studio 默认模型 |
 | **Falcon-Big** | [`JusperLee/Falcon-Big`](https://huggingface.co/JusperLee/Falcon-Big) | `falcon-big.pt` | `studio/configs/FalconBig.yml` | `SpeakerContrastiveV2`（更宽） | 12.35 M | Studio 的 Big 选项，仅用于推理 |
 | **Falcon-LRS2** | [`JusperLee/Falcon-LRS2`](https://huggingface.co/JusperLee/Falcon-LRS2) | `falcon-lrs2.pt` | [`config.yaml`](https://huggingface.co/JusperLee/Falcon-LRS2/blob/main/config.yaml) | `FalconSpeakerContrastive` | 11.72 M | 在 LRS2-2Mix 上微调（通过 `from_pretrained` 加载） |
+| **Falcon-VoxCeleb2** | [`JusperLee/Falcon-VoxCeleb2`](https://huggingface.co/JusperLee/Falcon-VoxCeleb2) | `falcon-vox2.pt` | [`config.yaml`](https://huggingface.co/JusperLee/Falcon-VoxCeleb2/blob/main/config.yaml) | `FalconSpeakerContrastive` | 11.72 M | 在 VoxCeleb2-2Mix 上训练（通过 `from_pretrained` 加载） |
 
 \*包含冻结的 11.2 M 参数 FRCNN 唇读编码器。论文只统计可训练参数（Falcon 为 0.5 M）。
 
@@ -162,7 +163,7 @@ python infer_file.py --audio mix.wav --mouth mouth.npy --out target.wav --model 
 import numpy as np
 from falcon_runtime import FalconRuntime  # 在 studio/ 目录下运行
 
-# 也支持 "JusperLee/Falcon-Big" 和 "JusperLee/Falcon-LRS2"。
+# 也支持 "JusperLee/Falcon-Big"、"JusperLee/Falcon-LRS2" 和 "JusperLee/Falcon-VoxCeleb2"。
 model = FalconRuntime.from_pretrained("JusperLee/Falcon")  # device="auto"、"cuda"、"mps" 或 "cpu"
 audio = np.zeros(32000, dtype=np.float32)              # 2 秒 16 kHz 单声道混合语音
 mouth = np.zeros((50, 96, 96), dtype=np.uint8)         # 25 fps 的 50 帧灰度嘴部裁剪
