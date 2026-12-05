@@ -123,6 +123,7 @@ pip install -r studio/requirements.txt
 |---|---|---|---|---|---|---|
 | **Falcon** (paper) | [`JusperLee/Falcon`](https://huggingface.co/JusperLee/Falcon) | `falcon.pt` | `configs/Falcon.yml` | `FalconSpeakerContrastive` | 11.72 M | paper results, Studio default |
 | **Falcon-Big** | [`JusperLee/Falcon-Big`](https://huggingface.co/JusperLee/Falcon-Big) | `falcon-big.pt` | `studio/configs/FalconBig.yml` | `SpeakerContrastiveV2` (wider) | 12.35 M | Studio "Big" option, inference only |
+| **Falcon-LRS2** | [`JusperLee/Falcon-LRS2`](https://huggingface.co/JusperLee/Falcon-LRS2) | `falcon-lrs2.pt` | [`config.yaml`](https://huggingface.co/JusperLee/Falcon-LRS2/blob/main/config.yaml) | `FalconSpeakerContrastive` | 11.72 M | trained on LRS2-2Mix (`from_pretrained`) |
 
 \*Including the frozen 11.2 M-parameter FRCNN lip-reading encoder. The paper counts trainable parameters only (0.5 M for Falcon).
 
@@ -161,7 +162,8 @@ python infer_file.py --audio mix.wav --mouth mouth.npy --out target.wav --model 
 import numpy as np
 from falcon_runtime import FalconRuntime  # run from studio/
 
-model = FalconRuntime.from_pretrained("JusperLee/Falcon")  # or "JusperLee/Falcon-Big"; device="auto", "cuda", "mps" or "cpu"
+# Also accepts "JusperLee/Falcon-Big" and "JusperLee/Falcon-LRS2".
+model = FalconRuntime.from_pretrained("JusperLee/Falcon")  # device="auto", "cuda", "mps" or "cpu"
 audio = np.zeros(32000, dtype=np.float32)              # 2 s mono 16 kHz mixture
 mouth = np.zeros((50, 96, 96), dtype=np.uint8)         # 50 grayscale mouth crops, 25 fps
 target = model.infer(audio, mouth)                     # (32000,) float32 target speech

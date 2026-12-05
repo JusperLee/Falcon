@@ -109,9 +109,16 @@ def test_from_pretrained_takes_short_links(monkeypatch):
     assert loaded == [("big", "cpu"), ("small", "auto")]
 
 
-def test_from_pretrained_takes_extra_weights(monkeypatch):
+@pytest.mark.parametrize(
+    ("repo_id", "filename"),
+    [
+        ("JusperLee/Falcon-VoxCeleb2", "falcon-vox2.pt"),
+        ("JusperLee/Falcon-LRS2", "falcon-lrs2.pt"),
+    ],
+)
+def test_from_pretrained_takes_extra_weights(monkeypatch, repo_id, filename):
     loaded = []
     monkeypatch.setattr(FalconRuntime, "load",
                         lambda self, device="auto": loaded.append((self.variant, self.checkpoint_spec, device)) or self)
-    FalconRuntime.from_pretrained("JusperLee/Falcon-VoxCeleb2", "cpu")
-    assert loaded == [("small", "hf://JusperLee/Falcon-VoxCeleb2/falcon-vox2.pt", "cpu")]
+    FalconRuntime.from_pretrained(repo_id, "cpu")
+    assert loaded == [("small", f"hf://{repo_id}/{filename}", "cpu")]
