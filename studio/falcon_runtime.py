@@ -38,6 +38,7 @@ VARIANTS = {
 EXTRA_WEIGHTS = {
     "JusperLee/Falcon-VoxCeleb2": {"variant": "small", "weights": "falcon-vox2.pt"},
     "JusperLee/Falcon-LRS2": {"variant": "small", "weights": "falcon-lrs2.pt"},
+    "JusperLee/Falcon-LRS3": {"variant": "small", "weights": "falcon-lrs3.pt"},
 }
 MODEL_CLASSES = {"FalconSpeakerContrastive": FalconSpeakerContrastive, "SpeakerContrastiveV2": SpeakerContrastiveV2}
 # The Hub counts a model download when config.yaml is requested; requests for the .pt weights are not counted.
@@ -235,7 +236,8 @@ class FalconRuntime:
     @classmethod
     def from_pretrained(cls, name: str = "JusperLee/Falcon", device: str = "auto") -> "FalconRuntime":
         """Load by Hugging Face short link ("JusperLee/Falcon", "JusperLee/Falcon-Big",
-        "JusperLee/Falcon-VoxCeleb2", "JusperLee/Falcon-LRS2") or "small"/"big".
+        "JusperLee/Falcon-VoxCeleb2", "JusperLee/Falcon-LRS2", "JusperLee/Falcon-LRS3")
+        or "small"/"big".
 
         device: "auto" (CUDA, then Metal, then CPU), "cuda", "mps" or "cpu".
         """

@@ -114,6 +114,7 @@ def test_from_pretrained_takes_short_links(monkeypatch):
     [
         ("JusperLee/Falcon-VoxCeleb2", "falcon-vox2.pt"),
         ("JusperLee/Falcon-LRS2", "falcon-lrs2.pt"),
+        ("JusperLee/Falcon-LRS3", "falcon-lrs3.pt"),
     ],
 )
 def test_from_pretrained_takes_extra_weights(monkeypatch, repo_id, filename):

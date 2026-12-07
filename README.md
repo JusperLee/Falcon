@@ -47,6 +47,7 @@ Wendi Sang<sup>\*</sup>, Kai Li<sup>\*</sup>, Yifan Li, Jianqiang Huang, Xiaolin
 
 ## 💥 News
 
+- **[2026-12-07]** Three Falcon checkpoints are now available on Hugging Face. [Falcon-LRS2](https://huggingface.co/JusperLee/Falcon-LRS2) · [Falcon-LRS3](https://huggingface.co/JusperLee/Falcon-LRS3) · [Falcon-VoxCeleb2](https://huggingface.co/JusperLee/Falcon-VoxCeleb2)
 - **[2026-10-29]** **#2 Paper of the Day** on [Hugging Face Daily Papers](https://huggingface.co/papers/2610.32749).
 - **[2026-10-23]** The paper is on [arXiv](https://arxiv.org/abs/2610.32749).
 - **[2026-10-21]** **Falcon Studio** on a [Hugging Face ZeroGPU Space](https://huggingface.co/spaces/JusperLee/Falcon-Studio): record a clip in the browser, then separate it on a GPU.
@@ -124,6 +125,7 @@ pip install -r studio/requirements.txt
 | **Falcon** (paper) | [`JusperLee/Falcon`](https://huggingface.co/JusperLee/Falcon) | `falcon.pt` | `configs/Falcon.yml` | `FalconSpeakerContrastive` | 11.72 M | paper results, Studio default |
 | **Falcon-Big** | [`JusperLee/Falcon-Big`](https://huggingface.co/JusperLee/Falcon-Big) | `falcon-big.pt` | `studio/configs/FalconBig.yml` | `SpeakerContrastiveV2` (wider) | 12.35 M | Studio "Big" option, inference only |
 | **Falcon-LRS2** | [`JusperLee/Falcon-LRS2`](https://huggingface.co/JusperLee/Falcon-LRS2) | `falcon-lrs2.pt` | [`config.yaml`](https://huggingface.co/JusperLee/Falcon-LRS2/blob/main/config.yaml) | `FalconSpeakerContrastive` | 11.72 M | trained on LRS2-2Mix (`from_pretrained`) |
+| **Falcon-LRS3** | [`JusperLee/Falcon-LRS3`](https://huggingface.co/JusperLee/Falcon-LRS3) | `falcon-lrs3.pt` | [`config.yaml`](https://huggingface.co/JusperLee/Falcon-LRS3/blob/main/config.yaml) | `FalconSpeakerContrastive` | 11.72 M | trained on LRS3-2Mix (`from_pretrained`) |
 | **Falcon-VoxCeleb2** | [`JusperLee/Falcon-VoxCeleb2`](https://huggingface.co/JusperLee/Falcon-VoxCeleb2) | `falcon-vox2.pt` | [`config.yaml`](https://huggingface.co/JusperLee/Falcon-VoxCeleb2/blob/main/config.yaml) | `FalconSpeakerContrastive` | 11.72 M | trained on VoxCeleb2-2Mix (`from_pretrained`) |
 
 \*Including the frozen 11.2 M-parameter FRCNN lip-reading encoder. The paper counts trainable parameters only (0.5 M for Falcon).
@@ -163,7 +165,8 @@ python infer_file.py --audio mix.wav --mouth mouth.npy --out target.wav --model 
 import numpy as np
 from falcon_runtime import FalconRuntime  # run from studio/
 
-# Also accepts "JusperLee/Falcon-Big", "JusperLee/Falcon-LRS2", and "JusperLee/Falcon-VoxCeleb2".
+# Also accepts "JusperLee/Falcon-Big", "JusperLee/Falcon-LRS2",
+# "JusperLee/Falcon-LRS3", and "JusperLee/Falcon-VoxCeleb2".
 model = FalconRuntime.from_pretrained("JusperLee/Falcon")  # device="auto", "cuda", "mps" or "cpu"
 audio = np.zeros(32000, dtype=np.float32)              # 2 s mono 16 kHz mixture
 mouth = np.zeros((50, 96, 96), dtype=np.uint8)         # 50 grayscale mouth crops, 25 fps
